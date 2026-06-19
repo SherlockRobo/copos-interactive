@@ -14,14 +14,17 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
 <title>CoPoS 面板级封装互动讲解 · 谷德禄氪</title>
 <style>
   :root {
-    --bg: #0a1628;
-    --card: #0f1f38;
-    --border: #1e3a5f;
-    --cyan: #38bdf8;
-    --amber: #f59e0b;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --glow: 0 0 20px rgba(56,189,248,0.15);
+    --bg:       #0d1117;
+    --card:     #161b22;
+    --surface-2:#1c2430;
+    --border:   #2a3340;
+    --cyan:     #5a9fd4;   /* accent / CoWoS / neutral */
+    --amber:    #c89b5a;   /* gold / CoPoS / highlight */
+    --text:     #d7dde5;
+    --muted:    #8b97a7;
+    --good:     #4f9d7a;   /* better / uplift */
+    --bad:      #b06a5a;   /* waste / worse */
+    --glow:     0 1px 8px rgba(0,0,0,0.4);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -36,7 +39,7 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
   /* NAV */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(10,22,40,0.95);
+    background: rgba(13,17,23,0.96);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 20px;
@@ -53,7 +56,7 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
   /* HERO */
   .hero {
     text-align: center; padding: 60px 20px 40px;
-    background: radial-gradient(ellipse 80% 60% at 50% -10%, #0e2d5a 0%, var(--bg) 70%);
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, #1a2a3a 0%, var(--bg) 70%);
   }
   .hero .badge {
     display: inline-block; background: rgba(56,189,248,0.1);
@@ -173,33 +176,26 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
   .layer-group:hover .layer-bg { filter: brightness(1.3); }
   .layer-group.active .layer-bg { filter: brightness(1.5); stroke: var(--cyan); stroke-width: 2; }
 
-  /* MODULE 3 — COMPARE */
-  .toggle-bar {
-    display: flex; border: 1px solid var(--border);
-    border-radius: 10px; overflow: hidden; width: fit-content;
-    margin-bottom: 24px;
+  /* MODULE 3 — DUAL COMPARE */
+  .dual-table { width: 100%; border-collapse: collapse; }
+  .dual-table th, .dual-table td {
+    padding: 11px 14px; text-align: left;
+    border-bottom: 1px solid rgba(42,51,64,0.6);
+    font-size: 13.5px; vertical-align: middle;
   }
-  .toggle-btn {
-    padding: 10px 28px; font-size: 14px; font-weight: 600;
-    cursor: pointer; transition: background .2s, color .2s;
-    background: transparent; color: var(--muted); border: none;
-  }
-  .toggle-btn.active {
-    background: var(--cyan); color: var(--bg);
-  }
-  .compare-table { width: 100%; border-collapse: collapse; }
-  .compare-table th, .compare-table td {
-    padding: 12px 16px; text-align: left;
-    border-bottom: 1px solid rgba(30,58,95,0.5);
-    font-size: 14px;
-  }
-  .compare-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
-  .compare-table td.dim { color: var(--text); }
-  .compare-table td.val { font-variant-numeric: tabular-nums; }
-  .compare-table td.active-col {
-    color: var(--cyan); font-weight: 600;
-  }
-  .compare-table td.active-col.amber-col { color: var(--amber); }
+  .dual-table th { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .th-dim  { color: var(--muted); width: 18%; }
+  .th-cowos{ color: var(--cyan); }
+  .th-copos{ color: var(--amber); }
+  .th-verdict { width: 36px; }
+  .td-dim  { color: var(--text); font-weight: 500; }
+  .td-cowos{ color: var(--muted); }
+  .td-copos{ color: var(--text); }
+  .td-verdict { text-align: center; font-size: 15px; }
+  .verdict-up  { color: var(--good); }
+  .verdict-eq  { color: var(--muted); }
+  .dual-table tr.row-highlight { background: rgba(200,155,90,0.06); }
+  .dual-table tr.row-highlight .td-copos { color: var(--amber); font-weight: 600; }
   .roadmap {
     margin-top: 28px; padding: 20px;
     background: rgba(255,255,255,0.02);
@@ -304,6 +300,84 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
     .big-num .val { font-size: 24px; }
     nav a { padding: 12px 10px; font-size: 12px; }
   }
+
+  /* MODULE 6 — VALUE */
+  .value-lead {
+    font-size: 14px; color: var(--muted); margin-bottom: 24px;
+    padding: 12px 16px; border-left: 3px solid var(--amber);
+    background: rgba(200,155,90,0.06); border-radius: 4px;
+  }
+  .value-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 28px; }
+  @media(max-width:800px){ .value-cards { grid-template-columns: 1fr; } }
+  .value-card { padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); }
+  .value-card .vc-tag { font-size: 10px; text-transform: uppercase; font-weight: 700; color: var(--amber); margin-bottom: 8px; }
+  .value-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .value-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .value-card .big-stat { font-size: 28px; font-weight: 700; color: var(--good); font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
+
+  .meaning-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+  .meaning-table th, .meaning-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid rgba(42,51,64,0.6); }
+  .meaning-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .meaning-table td:first-child { color: var(--muted); white-space: nowrap; }
+  .meaning-table td.role { color: var(--text); }
+  .meaning-table td.val-size { color: var(--amber); font-weight: 600; }
+
+  /* MODULE 7 — CHAIN */
+  .chain-flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 24px; overflow-x: auto; }
+  .chain-node {
+    flex: 1; min-width: 180px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface-2); cursor: pointer; user-select: none;
+  }
+  .chain-node.center-node { border-color: var(--amber); background: rgba(200,155,90,0.08); }
+  .chain-arrow {
+    display: flex; align-items: center; padding: 0 8px;
+    color: var(--muted); font-size: 20px; flex-shrink: 0;
+  }
+  .chain-header {
+    padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .chain-title { font-size: 13px; font-weight: 700; }
+  .chain-node.center-node .chain-title { color: var(--amber); }
+  .chain-expand-icon { color: var(--muted); font-size: 12px; transition: transform .3s; }
+  .chain-node.open .chain-expand-icon { transform: rotate(90deg); }
+  .chain-body {
+    display: none; padding: 0 16px 16px;
+    font-size: 12.5px; color: var(--muted); line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+  .chain-node.open .chain-body { display: block; }
+  .chain-body strong { color: var(--text); }
+  .chain-note { font-size: 12px; color: var(--muted); margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--accent,var(--cyan)); background: rgba(90,159,212,0.06); border-radius: 4px; }
+
+  /* MODULE 8 — TSMC */
+  .tsmc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  @media(max-width:800px){ .tsmc-grid { grid-template-columns: 1fr; } }
+  .tsmc-col { padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); }
+  .tsmc-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 16px; }
+  .tsmc-stat { margin-bottom: 12px; }
+  .tsmc-stat .s-val { font-size: 22px; font-weight: 700; color: var(--good); font-variant-numeric: tabular-nums; }
+  .tsmc-stat .s-lbl { font-size: 12px; color: var(--muted); }
+  .tsmc-stat .s-note { font-size: 12px; color: var(--text); margin-top: 2px; }
+  .tsmc-bullet { font-size: 13px; color: var(--muted); margin-bottom: 6px; padding-left: 12px; position: relative; line-height: 1.5; }
+  .tsmc-bullet::before { content: '·'; position: absolute; left: 0; color: var(--amber); }
+  .chain-logic {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin: 16px 0; font-size: 12.5px;
+  }
+  .cl-node { padding: 5px 12px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
+  .cl-arrow { color: var(--muted); }
+  .tsmc-input-wrap { margin-top: 16px; }
+  .tsmc-input-wrap label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+  .tsmc-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tsmc-input-row input {
+    width: 110px; padding: 7px 10px; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); outline: none; font-variant-numeric: tabular-nums;
+  }
+  .tsmc-input-row input:focus { border-color: var(--amber); }
+  #tsmcResult { font-size: 13px; color: var(--muted); padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px; margin-top: 8px; }
+  .tsmc-disclaimer { font-size: 11px; color: var(--muted); margin-top: 12px; opacity: .7; }
 </style>
 </head>
 <body>
@@ -314,12 +388,15 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
   <a href="#compare">③ 对比</a>
   <a href="#timeline">④ 时间线</a>
   <a href="#invest">⑤ 投资意义</a>
+  <a href="#value">⑥ 商用价值</a>
+  <a href="#chain">⑦ 产业链</a>
+  <a href="#tsmc">⑧ 台积电</a>
 </nav>
 
 <div class="hero">
   <div class="badge">台积电 · 先进封装 · 2026</div>
   <h1>CoPoS<span>面板级封装</span>互动讲解</h1>
-  <p class="sub">从晶圆利用率到产业链机会，五个模块读懂 CoPoS</p>
+  <p class="sub">从晶圆利用率到台积电营收逻辑，八个模块读懂 CoPoS</p>
 </div>
 
 <!-- MODULE 1 -->
@@ -438,19 +515,16 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
 
 <!-- MODULE 3 -->
 <section id="compare">
-  <div class="section-title"><span class="num">3</span> CoWoS vs CoPoS 切换对比</div>
-  <p class="section-desc">8 个维度全面对比两种先进封装技术</p>
+  <div class="section-title"><span class="num">3</span> CoWoS vs CoPoS 并排对比</div>
+  <p class="section-desc">8 个维度同屏对比；金色行为关键差异项</p>
   <div class="card">
-    <div class="toggle-bar">
-      <button class="toggle-btn active" id="btnCoWoS" onclick="setCompare('cowos')">CoWoS</button>
-      <button class="toggle-btn" id="btnCoPoS" onclick="setCompare('copos')">CoPoS</button>
-    </div>
-    <table class="compare-table">
+    <table class="dual-table">
       <thead>
         <tr>
-          <th>维度</th>
-          <th id="th1">CoWoS</th>
-          <th id="th2">CoPoS</th>
+          <th class="th-dim">维度</th>
+          <th class="th-cowos">CoWoS</th>
+          <th class="th-copos">CoPoS</th>
+          <th class="th-verdict"></th>
         </tr>
       </thead>
       <tbody id="compareBody"></tbody>
@@ -548,7 +622,7 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
     </div>
 
     <div class="dispute-wrap">
-      <div class="dispute-toggle" id="disputeToggle" onclick="toggleDispute()">
+      <div class="dispute-toggle" id="disputeToggle" onclick="toggleEl('disputeToggle','disputeBody')">
         <span class="arrow">▶</span>
         关键争议：CoPoS 会取代 CoWoS 吗？
       </div>
@@ -560,7 +634,163 @@ deploy_url: https://sherlockrobo.github.io/copos-interactive/
   </div>
 </section>
 
-<footer>独立研究笔记 · 数据截至 2026-06 · 谷德禄氪</footer>
+<!-- MODULE 6 -->
+<section id="value">
+  <div class="section-title"><span class="num">6</span> 商用价值：到底多大意义</div>
+  <p class="section-desc">短期降本增效 · 中期利润引擎延伸 · 长期玻璃基板入场券</p>
+  <div class="card">
+    <div class="value-lead">CoPoS 短期是「降本增效的产能解法」，中期是「先进封装利润引擎的延伸」，长期是「玻璃基板时代的入场券」。</div>
+    <div class="value-cards">
+      <div class="value-card">
+        <div class="vc-tag">01 · 市场规模</div>
+        <h4>规模仍小，斜率陡峭</h4>
+        <div class="big-stat">4×</div>
+        <p>Yole 口径：面板级封装 2024 约 1.6 亿美元 → 2030 约 6.5 亿美元，出货量近三倍。对台积电体量而言营收占比微小——意义不在「这块收入」，而在保住 CoWoS 这条利润主干 + 突破产能天花板。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-tag">02 · 真正的钱</div>
+        <h4>主干在 CoWoS，CoPoS 护盘</h4>
+        <div class="big-stat">&gt;10%</div>
+        <p>先进封装占台积电营收 2025 约 8% → 2026 超 10%；CoWoS 晶圆 ASP 逼近 7nm 水平，是关键利润驱动。CoPoS 守住的是这 10%+ 的高毛利盘子，不是新增一个小品类。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-tag">03 · 需求拉力</div>
+        <h4>AI 加速器 CAGR 54–56%</h4>
+        <div class="big-stat">5.5×</div>
+        <p>NVIDIA Rubin reticle 5.5x，圆晶圆单片仅容 4–7 颗，产能逼到墙角。CoPoS 是少数能继续扩产能、压单位成本的路径。AI 加速器营收 CAGR 2024–29 已上调至 54–56%。</p>
+      </div>
+    </div>
+
+    <table class="meaning-table">
+      <thead>
+        <tr><th>时间维度</th><th>CoPoS 的角色</th><th>对台积电的价值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>短期（–2028）</td><td class="role">产能瓶颈解法，边角利用率提升、单颗降本</td><td class="val-size">中：守住 CoWoS 高毛利盘，缓解供需缺口</td></tr>
+        <tr><td>中期（2028–2030）</td><td class="role">CoWoS 利润引擎的面板化延伸，承接更大 die/更多 HBM</td><td class="val-size">大：巩固封装垄断，ASP 与封装营收占比持续上行</td></tr>
+        <tr><td>长期（2030+）</td><td class="role">玻璃核心基板的技术跳板</td><td class="val-size">战略级：决定下一代封装话语权</td></tr>
+      </tbody>
+    </table>
+
+    <div class="dispute-wrap">
+      <div class="dispute-toggle" id="disputeV6" onclick="toggleEl('disputeV6','disputeV6Body')">
+        <span class="arrow">▶</span> 反方观点（保持平衡）
+      </div>
+      <div class="dispute-body" id="disputeV6Body">
+        · 市场绝对规模短期仍以亿美元计，占台积电营收微乎其微，别把 CoPoS 当独立收入故事看。<br>
+        · 台积电官方亲口说 CoPoS 不替代 CoWoS，CoWoS 晶圆级仍可扩到 14X、单封装 58 颗大 die——CoPoS 是补充，不是颠覆。<br>
+        · 大尺寸面板翘曲控制、亚微米光刻良率是真实工程风险，量产时点存在 2028H2/2029H1 分歧。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 7 -->
+<section id="chain">
+  <div class="section-title"><span class="num">7</span> 上下游产业链流向</div>
+  <p class="section-desc">点击节点展开细节</p>
+  <div class="card">
+    <div class="chain-flow">
+      <div class="chain-node" id="cn-up" onclick="toggleChain('cn-up')">
+        <div class="chain-header">
+          <span class="chain-title">上游：材料 + 设备</span>
+          <span class="chain-expand-icon">▶</span>
+        </div>
+        <div class="chain-body">
+          <strong>设备：</strong>面板级封装设备商（SCHMID，预期 2030 前市场扩张 3–4 倍）、光刻 / 贴装 / 检测设备<br><br>
+          <strong>材料：</strong>玻璃 / 蓝宝石面板基板、ABF 载板、RDL 材料；台 / 日 / 韩材料厂卡位<br><br>
+          <strong>关键变量：</strong>大面板翘曲控制、玻璃易碎良率
+        </div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node center-node" id="cn-mid" onclick="toggleChain('cn-mid')">
+        <div class="chain-header">
+          <span class="chain-title">中游：台积电（高亮）</span>
+          <span class="chain-expand-icon">▶</span>
+        </div>
+        <div class="chain-body">
+          <strong>嘉义 AP7 园区</strong> Phase 4&5；台中先进封装 Fab；苗栗竹南 Fab 6（整合 SoIC / InFO / CoWoS）<br><br>
+          把 CoWoS / CoPoS / 测试捆进同一 fab cluster，做「晶圆-封装一体化」护城河
+        </div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node" id="cn-dn" onclick="toggleChain('cn-dn')">
+        <div class="chain-header">
+          <span class="chain-title">下游：AI 芯片客户</span>
+          <span class="chain-expand-icon">▶</span>
+        </div>
+        <div class="chain-body">
+          <strong>首发：</strong>NVIDIA（Rubin）<br><br>
+          <strong>后续：</strong>AMD、博通、AWS Trainium、Google TPU 等大 die AI 加速器<br><br>
+          <strong>终端：</strong>AI 服务器 / 数据中心算力
+        </div>
+      </div>
+    </div>
+    <p class="chain-note">CoPoS 把面板厂、PCB 载板厂、玻璃基板厂拉进先进封装链，是 AI 算力链向「封装上游」的价值外溢。</p>
+  </div>
+</section>
+
+<!-- MODULE 8 -->
+<section id="tsmc">
+  <div class="section-title"><span class="num">8</span> 对台积电的意义：营收 / 利润 / 股价</div>
+  <p class="section-desc">前两栏给数字，股价栏给传导逻辑——点位高度动态，不写死</p>
+  <div class="card">
+    <div class="tsmc-grid">
+      <div class="tsmc-col">
+        <h4>营收</h4>
+        <div class="tsmc-stat">
+          <div class="s-val">NT$989.9B</div>
+          <div class="s-lbl">Q3'25 单季营收（首破 9000 亿）</div>
+        </div>
+        <div class="tsmc-stat">
+          <div class="s-val">59.5%</div>
+          <div class="s-lbl">Q3'25 毛利率；EPS NT$17.44</div>
+        </div>
+        <div class="tsmc-bullet">先进封装营收占比 2025 约 8% → 2026 超 10%，持续上行</div>
+        <div class="tsmc-bullet">AI 加速器已占台积电晶圆营收约 17–19%（2025）；CAGR 54–56%</div>
+        <div class="tsmc-bullet">CoPoS 的营收意义：延长 CoWoS 高 ASP 曲线生命周期 + 解锁更大封装产能</div>
+      </div>
+      <div class="tsmc-col">
+        <h4>利润</h4>
+        <div class="tsmc-stat">
+          <div class="s-val">NT$452.3B</div>
+          <div class="s-lbl">Q3'25 净利（首破 4000 亿）</div>
+        </div>
+        <div class="tsmc-bullet">CoWoS 晶圆 ASP 逼近 7nm 水平 → 先进封装是结构性毛利率支撑项</div>
+        <div class="tsmc-bullet">CoPoS 用方形面板降边角浪费 → 单位成本下行，封装段毛利有望进一步改善</div>
+        <div class="tsmc-bullet">2026 capex 520–560 亿美元，10–20% 投先进封装：重资本，对应高毛利、强议价、近乎垄断的产能</div>
+      </div>
+      <div class="tsmc-col">
+        <h4>股价传导逻辑</h4>
+        <div class="chain-logic">
+          <span class="cl-node">CoPoS 落地</span>
+          <span class="cl-arrow">→</span>
+          <span class="cl-node">封装垄断强化</span>
+          <span class="cl-arrow">→</span>
+          <span class="cl-node">ASP + 产能上行</span>
+          <span class="cl-arrow">→</span>
+          <span class="cl-node">AI 营收 CAGR ↑</span>
+          <span class="cl-arrow">→</span>
+          <span class="cl-node">盈利预测上修</span>
+          <span class="cl-arrow">→</span>
+          <span class="cl-node">估值中枢上移</span>
+        </div>
+        <div class="tsmc-input-wrap">
+          <label>输入当前 TSM 股价 + 前瞻 PE，计算隐含市值（仅供参考）</label>
+          <div class="tsmc-input-row">
+            <input id="tsmPrice" type="number" placeholder="股价 USD" step="0.5">
+            <input id="tsmPE" type="number" placeholder="PE 倍数" step="0.5">
+            <button onclick="calcTSMC()" style="padding:7px 14px;background:var(--amber);color:#0d1117;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:13px;">计算</button>
+          </div>
+          <div id="tsmcResult">填入数值后点击计算</div>
+        </div>
+        <div class="tsmc-disclaimer">本模块为机制分析，非投资建议。数据截至 2026-06。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>独立研究笔记 v2 · 数据截至 2026-06 · 谷德禄氪</footer>
 
 <script>
 // ─── MODULE 1: CALCULATOR ─────────────────────────────────────────
@@ -623,43 +853,44 @@ function drawWafer(canvas, dies, partial, L, reticleX) {
   const scale = R_px / 150;
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#060f1e';
+  ctx.fillStyle = '#080c12';
   ctx.fillRect(0, 0, W, H);
 
-  // wafer circle bg
   ctx.beginPath();
   ctx.arc(cx, cy, R_px, 0, Math.PI*2);
-  ctx.fillStyle = '#0a1a30';
+  ctx.fillStyle = '#0d1117';
   ctx.fill();
-  ctx.strokeStyle = '#1e3a5f';
+  ctx.strokeStyle = '#2a3340';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // partial dies (edge waste)
+  // hatched waste pattern for partial dies
+  const hatchPat = document.createElement('canvas');
+  hatchPat.width = 6; hatchPat.height = 6;
+  const hc = hatchPat.getContext('2d');
+  hc.strokeStyle = 'rgba(176,106,90,0.45)';
+  hc.lineWidth = 1;
+  hc.beginPath(); hc.moveTo(0,6); hc.lineTo(6,0); hc.stroke();
+  const pat = ctx.createPattern(hatchPat, 'repeat');
+
   partial.forEach(([x, y, l]) => {
-    const px = cx + x * scale;
-    const py = cy + y * scale;
-    const ps = l * scale;
-    ctx.strokeStyle = '#1e3a5f';
-    ctx.lineWidth = 0.5;
-    ctx.setLineDash([3, 3]);
-    ctx.strokeRect(px, py, ps, ps);
-    ctx.setLineDash([]);
-  });
-
-  // valid dies
-  dies.forEach(([x, y, l]) => {
-    const px = cx + x * scale;
-    const py = cy + y * scale;
-    const ps = l * scale;
-    ctx.fillStyle = 'rgba(56,189,248,0.25)';
+    const px = cx + x * scale, py = cy + y * scale, ps = l * scale;
+    ctx.fillStyle = pat;
     ctx.fillRect(px, py, ps, ps);
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(176,106,90,0.3)';
+    ctx.lineWidth = 0.5; ctx.setLineDash([]);
     ctx.strokeRect(px, py, ps, ps);
   });
 
-  // clip
+  dies.forEach(([x, y, l]) => {
+    const px = cx + x * scale, py = cy + y * scale, ps = l * scale;
+    ctx.fillStyle = 'rgba(90,159,212,0.22)';
+    ctx.fillRect(px, py, ps, ps);
+    ctx.strokeStyle = '#5a9fd4';
+    ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.strokeRect(px, py, ps, ps);
+  });
+
   ctx.save();
   ctx.globalCompositeOperation = 'destination-in';
   ctx.beginPath();
@@ -667,10 +898,9 @@ function drawWafer(canvas, dies, partial, L, reticleX) {
   ctx.fill();
   ctx.restore();
 
-  // redraw border
   ctx.beginPath();
   ctx.arc(cx, cy, R_px, 0, Math.PI*2);
-  ctx.strokeStyle = '#1e3a5f';
+  ctx.strokeStyle = '#2a3340';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 }
@@ -683,28 +913,20 @@ function drawPanel(canvas, dies, partial, L) {
   const ox = PAD, oy = PAD;
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#060f1e';
+  ctx.fillStyle = '#080c12';
   ctx.fillRect(0, 0, W, H);
 
-  // panel bg
-  ctx.fillStyle = '#0a1a30';
+  ctx.fillStyle = '#0d1117';
   ctx.fillRect(ox, oy, PANEL_SIZE*scale, PANEL_SIZE*scale);
-  ctx.strokeStyle = '#1e3a5f';
+  ctx.strokeStyle = '#2a3340';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(ox, oy, PANEL_SIZE*scale, PANEL_SIZE*scale);
 
-  partial.forEach(([x, y, l]) => {
-    ctx.fillStyle = 'rgba(245,158,11,0.04)';
-    ctx.fillRect(ox + x*scale, oy + y*scale, Math.min(l*scale, PANEL_SIZE*scale - x*scale), Math.min(l*scale, PANEL_SIZE*scale - y*scale));
-  });
-
   dies.forEach(([x, y, l]) => {
-    const px = ox + x*scale;
-    const py = oy + y*scale;
-    const ps = l*scale;
-    ctx.fillStyle = 'rgba(245,158,11,0.28)';
+    const px = ox + x*scale, py = oy + y*scale, ps = l*scale;
+    ctx.fillStyle = 'rgba(200,155,90,0.22)';
     ctx.fillRect(px, py, ps, ps);
-    ctx.strokeStyle = '#f59e0b';
+    ctx.strokeStyle = '#c89b5a';
     ctx.lineWidth = 1;
     ctx.strokeRect(px, py, ps, ps);
   });
@@ -729,12 +951,18 @@ function updateCalc() {
   if (rx >= 5) {
     hint.textContent = 'Rubin 级大芯片，圆晶圆边角浪费触顶——面板级封装优势最大化';
     hint.style.color = 'var(--amber)';
+    hint.style.background = 'rgba(200,155,90,0.08)';
+    hint.style.borderColor = 'rgba(200,155,90,0.25)';
   } else if (rx >= 3) {
     hint.textContent = '大面积芯片，边角浪费已明显——CoPoS 利用率优势开始显现';
     hint.style.color = 'var(--cyan)';
+    hint.style.background = 'rgba(90,159,212,0.08)';
+    hint.style.borderColor = 'rgba(90,159,212,0.25)';
   } else {
     hint.textContent = '小芯片时代，圆晶圆利用率尚可接受，面板级优势相对有限';
     hint.style.color = 'var(--muted)';
+    hint.style.background = 'rgba(255,255,255,0.03)';
+    hint.style.borderColor = 'var(--border)';
   }
 }
 
@@ -769,52 +997,64 @@ function selectLayer(layer) {
   }, 150);
 }
 
-// ─── MODULE 3: COMPARE ─────────────────────────────────────────
+// ─── MODULE 3: DUAL COMPARE ─────────────────────────────────────
 
+// [dim, cowos, copos, verdict: 'up'|'eq', highlight]
 const compareData = [
-  ['载体形状', '圆晶圆 300mm', '方面板 310×310mm 起'],
-  ['封装层级', 'Wafer-level (WLP)', 'Panel-level (PLP/FOPLP)'],
-  ['边角利用率', '低（圆切方损耗大）', '高（方形零损耗）'],
-  ['单颗成本', '高', '显著更低'],
-  ['Die/HBM 容纳', '受晶圆面积限制', '大幅提升'],
-  ['Interposer 材料', '硅', '面板（长期转玻璃）'],
-  ['量产状态', '成熟，路线图留 14X 余量', '2028H2 量产'],
-  ['首发客户', 'NVIDIA/AMD(-L)、博通(-R)', 'NVIDIA'],
+  ['载体形状',     '圆晶圆 300mm',           '方面板 310×310mm 起',    'up',  true],
+  ['封装层级',     'Wafer-level (WLP)',        'Panel-level (PLP/FOPLP)','eq',  true],
+  ['边角利用率',   '低（圆切方损耗大）',       '高（方形零损耗）',       'up',  true],
+  ['单颗成本',     '高',                       '显著更低',               'up',  true],
+  ['Die/HBM 容纳','受晶圆面积限制',            '大幅提升',               'up',  false],
+  ['Interposer','硅',                          '面板（长期转玻璃）',     'up',  false],
+  ['量产状态',     '成熟，路线图留 14X 余量',  '2028H2 量产',            'eq',  true],
+  ['首发客户',     'NVIDIA/AMD(-L)、博通(-R)', 'NVIDIA',                 'eq',  false],
 ];
 
-let currentMode = 'cowos';
-
-function renderCompare(mode) {
+(function renderDual(){
   const tbody = document.getElementById('compareBody');
-  tbody.innerHTML = compareData.map(([dim, cowos, copos]) => {
-    const c1 = mode === 'cowos' ? 'active-col' : '';
-    const c2 = mode === 'copos' ? 'active-col amber-col' : '';
-    return `<tr>
-      <td class="dim">${dim}</td>
-      <td class="val ${c1}">${cowos}</td>
-      <td class="val ${c2}">${copos}</td>
-    </tr>`;
-  }).join('');
-}
+  tbody.innerHTML = compareData.map(([dim, cowos, copos, v, hi]) =>
+    `<tr class="${hi?'row-highlight':''}">
+      <td class="td-dim">${dim}</td>
+      <td class="td-cowos">${cowos}</td>
+      <td class="td-copos">${copos}</td>
+      <td class="td-verdict"><span class="verdict-${v}">${v==='up'?'↑':'→'}</span></td>
+    </tr>`
+  ).join('');
+})();
 
-function setCompare(mode) {
-  currentMode = mode;
-  document.getElementById('btnCoWoS').classList.toggle('active', mode === 'cowos');
-  document.getElementById('btnCoPoS').classList.toggle('active', mode === 'copos');
-  document.getElementById('th1').style.color = mode === 'cowos' ? 'var(--cyan)' : '';
-  document.getElementById('th2').style.color = mode === 'copos' ? 'var(--amber)' : '';
-  renderCompare(mode);
-}
+// ─── SHARED HELPERS ─────────────────────────────────────────────
 
-setCompare('cowos');
-
-// ─── MODULE 5: DISPUTE ─────────────────────────────────────────
-
-function toggleDispute() {
-  const toggle = document.getElementById('disputeToggle');
-  const body = document.getElementById('disputeBody');
+function toggleEl(toggleId, bodyId) {
+  const toggle = document.getElementById(toggleId);
+  const body = document.getElementById(bodyId);
   const open = toggle.classList.toggle('open');
   body.style.display = open ? 'block' : 'none';
+}
+
+function toggleDispute() { toggleEl('disputeToggle','disputeBody'); }
+
+function toggleChain(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ─── MODULE 8: TSMC CALCULATOR ──────────────────────────────────
+
+function calcTSMC() {
+  const price = parseFloat(document.getElementById('tsmPrice').value);
+  const pe    = parseFloat(document.getElementById('tsmPE').value);
+  const el    = document.getElementById('tsmcResult');
+  if (!price || !pe || price <= 0 || pe <= 0) {
+    el.textContent = '请填入有效的股价和 PE 倍数';
+    return;
+  }
+  // TSM ADR shares ~5.18B; 1 ADR = 5 common shares → ~1.036B ADR equiv
+  // Market cap = price × ~1.036B ADR (approx)
+  const SHARES_B = 25.93; // billion common shares (approx)
+  const ADR_RATIO = 5;
+  const mktcapB = price * (SHARES_B / ADR_RATIO);  // USD billions
+  const impliedEPS = price / pe;
+  el.innerHTML = `股价 $${price.toFixed(2)} · PE ${pe.toFixed(1)}x → 隐含 EPS $${impliedEPS.toFixed(2)} · 市值约 $${mktcapB.toFixed(0)}B USD<br><span style="font-size:11px;opacity:.6">估算基于约 259 亿普通股 / 5 ADR 比；仅供量级参考</span>`;
 }
 </script>
 </body>
